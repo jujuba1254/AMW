@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMW - Dashboard de Gestão</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-heart"></i>
+                    <span>AMW Dashboard</span>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-box">
+                        <span class="stat-number" id="totalTasks">0</span>
+                        <span class="stat-label">Total de Tarefas</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number" id="completedTasks">0</span>
+                        <span class="stat-label">Concluídas</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number" id="progressPercent">0%</span>
+                        <span class="stat-label">Progresso</span>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </header>
+
+        <!-- Priority Section -->
+        <section class="priority-section">
+            <h2><i class="fas fa-fire"></i> Prioridades Atuais</h2>
+            <div class="priority-cards">
+                <div class="priority-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Aplicativo & Devocional</span>
+                </div>
+                <div class="priority-card">
+                    <i class="fas fa-pen-fancy"></i>
+                    <span>Linha Editorial</span>
+                </div>
+                <div class="priority-card">
+                    <i class="fas fa-plane"></i>
+                    <span>Viagem Israel</span>
+                </div>
+                <div class="priority-card">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Media Kits</span>
+                </div>
+                <div class="priority-card">
+                    <i class="fas fa-pray"></i>
+                    <span>Estrutura Espiritual</span>
+                </div>
+                <div class="priority-card">
+                    <i class="fas fa-calculator"></i>
+                    <span>Contador (Quinta)</span>
+                </div>
+                <div class="priority-card">
+                    <i class="fas fa-globe"></i>
+                    <span>Site - Follow-up Jalen</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter Tabs -->
+        <div class="filter-section">
+            <button class="filter-btn active" data-filter="all">Todas as Abas</button>
+            <button class="filter-btn" data-filter="green">💚 Alta Prioridade</button>
+            <button class="filter-btn" data-filter="yellow">💛 Média Prioridade</button>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- ABA 1 -->
+            <div class="aba-card" data-aba="1">
+                <div class="aba-header">
+                    <div class="aba-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <div class="aba-title">
+                        <h3>ABA 1 — Aplicativo & Devocional (YouVersion)</h3>
+                        <span class="task-count">0/7 tarefas</span>
+                    </div>
+                    <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="aba-content">
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task1-1">
+                        <label for="task1-1">Verificar status atual do aplicativo</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task1-2">
+                        <label for="task1-2">Atualizar informações internas do app</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task1-3">
+                        <label for="task1-3">Inserir/atualizar Devocional AMW (conteúdo Peter – Upperoom)</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task1-4">
+                        <label for="task1-4">Alinhar com Thalita (organização anterior)</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task1-5">
+                        <label for="task1-5">Definir estratégia de tráfego para o app</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task1-6">
+                        <label for="task1-6">Criar texto-base para devocional</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task1-7">
+                        <label for="task1-7">Definir meta e acompanhamento (2 pessoas/dia)</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 2 -->
+            <div class="aba-card" data-aba="2">
+                <div class="aba-header">
+                    <div class="aba-icon"><i class="fas fa-share-alt"></i></div>
+                    <div class="aba-title">
+                        <h3>ABA 2 — Redes Sociais & Conteúdo</h3>
+                        <span class="task-count">0/6 tarefas</span>
+                    </div>
+                    <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="aba-content">
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task2-1">
+                        <label for="task2-1">Criar pauta mensal</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task2-2">
+                        <label for="task2-2">Planejamento por canal (IG, FB, YT, Podcast)</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task2-3">
+                        <label for="task2-3">Definir frequência de postagens</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task2-4">
+                        <label for="task2-4">Definir formatos (reels, posts, stories, vídeos longos)</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task2-5">
+                        <label for="task2-5">Alinhar comunicação com visão espiritual</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task2-6">
+                        <label for="task2-6">Ajustar conteúdos para mobilização nacional</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 3 -->
+            <div class="aba-card" data-aba="3">
+                <div class="aba-header">
+                    <div class="aba-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div class="aba-title">
+                        <h3>ABA 3 — WhatsApp & Comunicação Direta</h3>
+                        <span class="task-count">0/5 tarefas</span>
+                    </div>
+                    <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="aba-content">
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task3-1">
+                        <label for="task3-1">Mapear grupos existentes</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task3-2">
+                        <label for="task3-2">Organizar grupos por finalidade</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task3-3">
+                        <label for="task3-3">Definir fluxo de comunicação</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task3-4">
+                        <label for="task3-4">Criar mensagens padronizadas</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task3-5">
+                        <label for="task3-5">Estruturar chamadas para ação</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 4 -->
+            <div class="aba-card" data-aba="4">
+                <div class="aba-header">
+                    <div class="aba-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="aba-title">
+                        <h3>ABA 4 — E-mails & Relacionamento</h3>
+                        <span class="task-count">0/6 tarefas</span>
+                    </div>
+                    <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="aba-content">
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task4-1">
+                        <label for="task4-1">Enviar e-mail agradecimento (SP)</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task4-2">
+                        <label for="task4-2">Enviar e-mail anúncio (Brasília)</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task4-3">
+                        <label for="task4-3">Inserir link inscrição Brasília</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task4-4">
+                        <label for="task4-4">Revisar base de 35 mil contatos</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task4-5">
+                        <label for="task4-5">Criar estratégia de relacionamento contínuo</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task4-6">
+                        <label for="task4-6">Plano de mobilização para evento nacional</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 5 -->
+            <div class="aba-card" data-aba="5">
+                <div class="aba-header">
+                    <div class="aba-icon"><i class="fas fa-key"></i></div>
+                    <div class="aba-title">
+                        <h3>ABA 5 — Acessos, Senhas & Inscrições</h3>
+                        <span class="task-count">0/4 tarefas</span>
+                    </div>
+                    <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="aba-content">
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task5-1">
+                        <label for="task5-1">Mapear acessos existentes</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task5-2">
+                        <label for="task5-2">Solicitar acesso Google Drive (Liv)</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task5-3">
+                        <label for="task5-3">Solicitar link Eventbrite</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task5-4">
+                        <label for="task5-4">Solicitar nº atualizado de inscritos Brasília</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 6 -->
+            <div class="aba-card" data-aba="6">
+                <div class="aba-header">
+                    <div class="aba-icon"><i class="fas fa-film"></i></div>
+                    <div class="aba-title">
+                        <h3>ABA 6 — Mídias & Documentário</h3>
+                        <span class="task-count">0/4 tarefas</span>
+                    </div>
+                    <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="aba-content">
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task6-1">
+                        <label for="task6-1">Identificar responsável pelas mídias anteriores</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task6-2">
+                        <label for="task6-2">Conversar e alinhar expectativas</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task6-3">
+                        <label for="task6-3">Planejar documentário do movimento</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task6-4">
+                        <label for="task6-4">Planejar documentário dos eventos</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 7 -->
+            <div class="aba-card" data-aba="7">
+                <div class="aba-header">
+                    <div class="aba-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <div class="aba-title">
+                        <h3>ABA 7 — Financeiro & Contabilidade</h3>
+                        <span class="task-count">0/4 tarefas</span>
+                    </div>
+                    <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="aba-content">
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task7-1">
+                        <label for="task7-1">Conversar com contador (quinta-feira)</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task7-2">
+                        <label for="task7-2">Revisar planilhas de entradas/saídas</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task7-3">
+                        <label for="task7-3">Organizar visão financeira do projeto</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task7-4">
+                        <label for="task7-4">Estrutura de controle e registros</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 8 -->
+            <div class="aba-card" data-aba="8">
+                <div class="aba-header">
+                    <div class="aba-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <div class="aba-title">
+                        <h3>ABA 8 — Agenda da Associação</h3>
+                        <span class="task-count">0/4 tarefas</span>
+                    </div>
+                    <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="aba-content">
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task8-1">
+                        <label for="task8-1">Organizar agenda geral</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task8-2">
+                        <label for="task8-2">Mapear reuniões fixas</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task8-3">
+                        <label for="task8-3">Definir padrão futuro de organização</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task8-4">
+                        <label for="task8-4">Registrar reunião mensal (2ª segunda, 14h)</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 9 -->
+            <div class="aba-card" data-aba="9">
+                <div class="aba-header">
+                    <div class="aba-icon"><i class="fas fa-handshake"></i></div>
+                    <div class="aba-title">
+                        <h3>ABA 9 — Relacionamento Institucional</h3>
+                        <span class="task-count">0/4 tarefas</span>
+                    </div>
+                    <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="aba-content">
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task9-1">
+                        <label for="task9-1">Contatar Márcia Adornadas</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task9-2">
+                        <label for="task9-2">Enviar agradecimento evento SP</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task9-3">
+                        <label for="task9-3">Alinhar envio do press kit</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task9-4">
+                        <label for="task9-4">Organizar press kit + colar AMW</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 10 -->
+            <div class="aba-card" data-aba="10">
+                <div class="aba-header">
+                    <div class="aba-icon"><i class="fas fa-globe"></i></div>
+                    <div class="aba-title">
+                        <h3>ABA 10 — Website</h3>
+                        <span class="task-count">0/3 tarefas</span>
+                    </div>
+                    <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="aba-content">
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task10-1">
+                        <label for="task10-1">Revisar estrutura do site</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task10-2">
+                        <label for="task10-2">Follow-up com Jalen (feito – acompanhar)</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task10-3">
+                        <label for="task10-3">Inserir link inscrição Brasília</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 11 -->
+            <div class="aba-card" data-aba="11">
+                <div class="aba-header">
+                    <div class="aba-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                    <div class="aba-title">
+                        <h3>ABA 11 — Captação de Recursos</h3>
+                        <span class="task-count">0/4 tarefas</span>
+                    </div>
+                    <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="aba-content">
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task11-1">
+                        <label for="task11-1">Estruturar plano de captação</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task11-2">
+                        <label for="task11-2">Criar media kit de captação</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task11-3">
+                        <label for="task11-3">Criar media kit de Esther (base bíblica)</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task11-4">
+                        <label for="task11-4">Criar material do projeto Brasília</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 12 -->
+            <div class="aba-card" data-aba="12">
+                <div class="aba-header">
+                    <div class="aba-icon"><i class="fas fa-pray"></i></div>
+                    <div class="aba-title">
+                        <h3>ABA 12 — Salas de Oração & Espiritual</h3>
+                        <span class="task-count">0/4 tarefas</span>
+                    </div>
+                    <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="aba-content">
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task12-1">
+                        <label for="task12-1">Entrar nas salas existentes</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task12-2">
+                        <label for="task12-2">Verificar alinhamento das pautas</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task12-3">
+                        <label for="task12-3">Conversar com responsáveis (se necessário)</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task12-4">
+                        <label for="task12-4">Organizar pautas espirituais recorrentes</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 13 -->
+            <div class="aba-card" data-aba="13">
+                <div class="aba-header">
+                    <div class="aba-icon"><i class="fas fa-users"></i></div>
+                    <div class="aba-title">
+                        <h3>ABA 13 — Mobilizadoras</h3>
+                        <span class="task-count">0/6 tarefas</span>
+                    </div>
+                    <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="aba-content">
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task13-1">
+                        <label for="task13-1">Definir função de mobilizadora</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task13-2">
+                        <label for="task13-2">Alinhar expectativas e entregas</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task13-3">
+                        <label for="task13-3">Criar agenda de reuniões</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task13-4">
+                        <label for="task13-4">Ouvir e discernir direcionamentos espirituais</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task13-5">
+                        <label for="task13-5">Criar grupo oficial de comunicação</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task13-6">
+                        <label for="task13-6">Otimizar fluxo de comunicação</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 14 -->
+            <div class="aba-card" data-aba="14">
+                <div class="aba-header">
+                    <div class="aba-icon"><i class="fas fa-map-marked-alt"></i></div>
+                    <div class="aba-title">
+                        <h3>ABA 14 — Pré-AMW (Rallies Estaduais)</h3>
+                        <span class="task-count">0/5 tarefas</span>
+                    </div>
+                    <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="aba-content">
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task14-1">
+                        <label for="task14-1">Planejar pré-eventos por estado</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task14-2">
+                        <label for="task14-2">Utilizar base de 17 mil igrejas</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task14-3">
+                        <label for="task14-3">Contatar igrejas anfitriãs</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task14-4">
+                        <label for="task14-4">Estruturar formato espiritual</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task14-5">
+                        <label for="task14-5">Definir meta: 1 por estado</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 15 -->
+            <div class="aba-card" data-aba="15">
+                <div class="aba-header">
+                    <div class="aba-icon"><i class="fas fa-clipboard-list"></i></div>
+                    <div class="aba-title">
+                        <h3>ABA 15 — Programação (Schedule)</h3>
+                        <span class="task-count">0/3 tarefas</span>
+                    </div>
+                    <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="aba-content">
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task15-1">
+                        <label for="task15-1">Estruturar programação geral</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task15-2">
+                        <label for="task15-2">Integrar espiritual + institucional</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task15-3">
+                        <label for="task15-3">Criar cronogramas e fluxos</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 16 -->
+            <div class="aba-card" data-aba="16">
+                <div class="aba-header">
+                    <div class="aba-icon"><i class="fas fa-landmark"></i></div>
+                    <div class="aba-title">
+                        <h3>ABA 16 — Evento Nacional – Brasília</h3>
+                        <span class="task-count">0/4 tarefas</span>
+                    </div>
+                    <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="aba-content">
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task16-1">
+                        <label for="task16-1">Confirmar dados institucionais</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task16-2">
+                        <label for="task16-2">Planejar divulgação nacional</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task16-3">
+                        <label for="task16-3">Adaptar estratégia de SP para Brasília</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task16-4">
+                        <label for="task16-4">Planejar influencers e vídeos</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 17 -->
+            <div class="aba-card" data-aba="17">
+                <div class="aba-header">
+                    <div class="aba-icon"><i class="fas fa-star-of-david"></i></div>
+                    <div class="aba-title">
+                        <h3>ABA 17 — Influencers & Viagem Israel</h3>
+                        <span class="task-count">0/4 tarefas</span>
+                    </div>
+                    <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="aba-content">
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task17-1">
+                        <label for="task17-1">Planejar viagem (35–50 mulheres)</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task17-2">
+                        <label for="task17-2">Acompanhar proposta com embaixador</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task17-3">
+                        <label for="task17-3">Dividir grupos por período</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task17-4">
+                        <label for="task17-4">Planejar viagem março (Purim)</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 18 -->
+            <div class="aba-card" data-aba="18">
+                <div class="aba-header">
+                    <div class="aba-icon"><i class="fas fa-camera"></i></div>
+                    <div class="aba-title">
+                        <h3>ABA 18 — Mídia da Viagem do Purim</h3>
+                        <span class="task-count">0/5 tarefas</span>
+                    </div>
+                    <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="aba-content">
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task18-1">
+                        <label for="task18-1">Criar roteiro espiritual</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task18-2">
+                        <label for="task18-2">Definir temas por dia</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task18-3">
+                        <label for="task18-3">Planejar captação de conteúdo</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task18-4">
+                        <label for="task18-4">Criar conteúdos pré / durante / pós</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task18-5">
+                        <label for="task18-5">Integrar com Brasília e captação</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 19 -->
+            <div class="aba-card" data-aba="19">
+                <div class="aba-header">
+                    <div class="aba-icon"><i class="fas fa-project-diagram"></i></div>
+                    <div class="aba-title">
+                        <h3>ABA 19 — Projetos & Alinhamentos</h3>
+                        <span class="task-count">0/4 tarefas</span>
+                    </div>
+                    <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="aba-content">
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task19-1">
+                        <label for="task19-1">Receber projeto SP (Lu)</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task19-2">
+                        <label for="task19-2">Adaptar para Brasília</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task19-3">
+                        <label for="task19-3">Organizar agenda da Lu</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task19-4">
+                        <label for="task19-4">Definir Lu como contato referência</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 20 -->
+            <div class="aba-card" data-aba="20">
+                <div class="aba-header">
+                    <div class="aba-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div class="aba-title">
+                        <h3>ABA 20 — Datas Sensíveis (Israel)</h3>
+                        <span class="task-count">0/3 tarefas</span>
+                    </div>
+                    <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="aba-content">
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task20-1">
+                        <label for="task20-1">Mapear datas judaicas sensíveis</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task20-2">
+                        <label for="task20-2">Evitar períodos de luto</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task20-3">
+                        <label for="task20-3">Ajustar calendário da viagem</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 21 -->
+            <div class="aba-card" data-aba="21">
+                <div class="aba-header">
+                    <div class="aba-icon"><i class="fas fa-tools"></i></div>
+                    <div class="aba-title">
+                        <h3>ABA 21 — Organização de Agenda & Ferramentas</h3>
+                        <span class="task-count">0/4 tarefas</span>
+                    </div>
+                    <button class="toggle-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="aba-content">
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task21-1">
+                        <label for="task21-1">Alinhar agendas no Google Calendar</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="yellow">
+                        <input type="checkbox" id="task21-2">
+                        <label for="task21-2">Garantir visibilidade comum</label>
+                        <span class="priority-badge yellow">💛</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task21-3">
+                        <label for="task21-3">Organizar blocos de trabalho</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                    <div class="task-item" data-priority="green">
+                        <input type="checkbox" id="task21-4">
+                        <label for="task21-4">Facilitar alinhamento de horários</label>
+                        <span class="priority-badge green">💚</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>AMW Dashboard © 2024 | Gerenciando com propósito e fé</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
